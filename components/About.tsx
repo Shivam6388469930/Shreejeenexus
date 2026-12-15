@@ -2,359 +2,188 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
-export default function AboutImage() {
+const missionItems = [
+  "Understand markets and audiences.",
+  "Make evidence-informed decisions.",
+  "Translate opportunities into action.",
+  "Build better customer experiences.",
+];
+
+const hidden = {
+  opacity: 0.1,
+  scale: 1.06,
+  filter: "blur(18px)",
+  clipPath: "inset(100% 0 0 0)",
+};
+const shown = {
+  opacity: 1,
+  scale: 1,
+  filter: "blur(0px)",
+  clipPath: "inset(0% 0 0 0)",
+};
+
+export default function AboutSection() {
   const [imageLoaded, setImageLoaded] = useState(false);
 
-  const missionItems = [
-    "Understand markets and audiences.",
-    "Make evidence-informed decisions.",
-    "Translate opportunities into action.",
-    "Build better customer experiences.",
-  ];
-
   return (
-    <div className="relative w-full max-w-[660px] pb-[105px]">
-      {/* =====================================================
-          IMAGE
-      ===================================================== */}
-      <motion.div
-        initial={{
-          opacity: 0.1,
-          scale: 1.06,
-          filter: "blur(18px)",
-          clipPath: "inset(100% 0 0 0)",
-        }}
-        animate={
-          imageLoaded
-            ? {
-                opacity: 1,
-                scale: 1,
-                filter: "blur(0px)",
-                clipPath: "inset(0% 0 0 0)",
-              }
-            : {
-                opacity: 0.1,
-                scale: 1.06,
-                filter: "blur(18px)",
-                clipPath: "inset(100% 0 0 0)",
-              }
-        }
-        transition={{
-          duration: 1.4,
-          ease: [0.22, 1, 0.36, 1],
-        }}
-        whileHover={{
-          scale: 1.012,
-        }}
-        className="
-          group
-          relative
-          aspect-[4/3]
-          w-full
-          overflow-hidden
-          rounded-[28px]
-        "
-      >
-        {/* IMAGE */}
-        <Image
-          src="/images/about-team.jpg"
-          alt="Shreejeenaxus team"
-          fill
-          priority
-          onLoad={() => setImageLoaded(true)}
-          className="
-            object-cover
-            transition-transform
-            duration-[1200ms]
-            ease-out
-            group-hover:scale-[1.06]
-          "
-          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 55vw, 660px"
-        />
+    <section className="bg-[#eef1fb] py-16 md:py-24">
+      <div className="mx-auto grid max-w-[1400px] items-center gap-14 px-6 lg:grid-cols-2 lg:gap-16 lg:px-10">
+        {/* =====================================================
+            LEFT SIDE: TEXT
+        ===================================================== */}
+        <div>
+          <p className="text-sm font-bold uppercase tracking-[0.15em] text-amber-500">
+            About ShreeJee Nexus
+          </p>
 
-        {/* IMAGE GRADIENT */}
-        <div
-          className="
-            pointer-events-none
-            absolute
-            inset-0
-            bg-gradient-to-t
-            from-black/25
-            via-transparent
-            to-white/5
-          "
-        />
+          <h2 className="mt-5 text-[38px] font-light leading-[1.15] text-slate-900 md:text-[52px]">
+            Research-Led Thinking.
+            <br />
+            Connected Execution.
+          </h2>
 
-        {/* =================================================
-            LOADING SHIMMER
-        ================================================= */}
-        {!imageLoaded && (
-          <motion.div
-            initial={{
-              x: "-120%",
-            }}
-            animate={{
-              x: "120%",
-            }}
-            transition={{
-              duration: 1.2,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="
-              absolute
-              inset-y-0
-              z-20
-              w-[40%]
-              bg-gradient-to-r
-              from-transparent
-              via-white/20
-              to-transparent
-              blur-xl
-            "
-          />
-        )}
+          <div className="mt-8 space-y-6 text-[17px] leading-8 text-slate-700 md:text-[19px]">
+            <p>
+              Knowing where to invest begins with understanding your customers,
+              competitors, and opportunities.
+            </p>
+            <p>
+              ShreeJee Nexus brings Market Research, Survey Programming, and Business
+              Growth Solutions together to help you ask relevant questions,
+              gather useful evidence, and choose practical next steps.
+            </p>
+            <p>
+              Our Development, Digital Marketing, and Graphic Design
+              capabilities turn that direction into products, campaigns, and
+              brand experiences. Work with us on a focused brief or a connected
+              program from insight to execution.
+            </p>
+          </div>
 
-        {/* =================================================
-            REVEAL LIGHT
-        ================================================= */}
-        {imageLoaded && (
-          <motion.div
-            initial={{
-              x: "-120%",
-              opacity: 0,
-            }}
-            animate={{
-              x: "120%",
-              opacity: [0, 0.5, 0],
-            }}
-            transition={{
-              duration: 1.5,
-              delay: 0.2,
-              ease: "easeInOut",
-            }}
-            className="
-              pointer-events-none
-              absolute
-              inset-y-0
-              z-10
-              w-[35%]
-              skew-x-[-15deg]
-              bg-gradient-to-r
-              from-transparent
-              via-white/30
-              to-transparent
-              blur-md
-            "
-          />
-        )}
+          <div className="mt-10 flex flex-wrap gap-4">
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-3 rounded-full bg-blue-700 px-8 py-4 text-base font-semibold text-white transition hover:bg-blue-800"
+            >
+              More About ShreeJee Nexus
+              <span className="tracking-widest">•••</span>
+            </Link>
+            <Link
+              href="/careers"
+              className="inline-flex items-center gap-3 rounded-full border border-slate-400 px-8 py-4 text-base font-semibold text-slate-900 transition hover:bg-white"
+            >
+              Career opportunities
+              <span className="tracking-widest">•••</span>
+            </Link>
+          </div>
+        </div>
 
-        {/* IMAGE BORDER */}
-        <div
-          className="
-            pointer-events-none
-            absolute
-            inset-0
-            rounded-[28px]
-            ring-1
-            ring-black/5
-            transition-all
-            duration-500
-            group-hover:ring-blue-400/20
-          "
-        />
-      </motion.div>
-
-      {/* =====================================================
-          MISSION CARD
-          Floating over the image like the reference design
-      ===================================================== */}
-      <motion.div
-        initial={{
-          opacity: 0,
-          y: 45,
-          scale: 0.96,
-        }}
-        animate={
-          imageLoaded
-            ? {
-                opacity: 1,
-                y: 0,
-                scale: 1,
-              }
-            : {
-                opacity: 0,
-                y: 45,
-                scale: 0.96,
-              }
-        }
-        transition={{
-          duration: 0.8,
-          delay: 0.55,
-          ease: [0.22, 1, 0.36, 1],
-        }}
-        className="
-          absolute
-          bottom-0
-          right-[6%]
-          z-20
-          w-[82%]
-          rounded-[25px]
-          border
-          border-white/70
-          bg-white/[0.88]
-          p-7
-          shadow-[0_25px_70px_rgba(30,50,100,0.14)]
-          backdrop-blur-xl
-          md:p-8
-          lg:p-9
-        "
-      >
-        {/* TOP ACCENT LINE */}
-        <motion.div
-          initial={{
-            width: 0,
-          }}
-          animate={
-            imageLoaded
-              ? {
-                  width: "55px",
-                }
-              : {
-                  width: 0,
-                }
-          }
-          transition={{
-            duration: 0.7,
-            delay: 0.8,
-          }}
-          className="
-            mb-4
-            h-[3px]
-            rounded-full
-            bg-gradient-to-r
-            from-blue-600
-            to-cyan-400
-          "
-        />
-
-        {/* TITLE */}
-        <h3
-          className="
-            text-[22px]
-            font-semibold
-            leading-tight
-            tracking-tight
-            text-slate-950
-            md:text-[24px]
-          "
-        >
-          Our mission is simple
-        </h3>
-
-        {/* MISSION ITEMS */}
-        <div className="mt-5 space-y-3.5">
-          {missionItems.map((item, index) => (
+        {/* =====================================================
+            RIGHT SIDE: IMAGE + MISSION CARD
+        ===================================================== */}
+        <div className="flex justify-center lg:justify-end">
+          {/* pb = how far the card hangs below the image */}
+          <div className="relative w-full max-w-[760px] pb-[90px] md:pb-[110px]">
+            {/* IMAGE */}
             <motion.div
-              key={item}
-              initial={{
-                opacity: 0,
-                x: -15,
-              }}
+              initial={hidden}
+              animate={imageLoaded ? shown : hidden}
+              transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+              className="group relative aspect-[4/3] w-full overflow-hidden rounded-[32px] md:rounded-[40px]"
+            >
+              <Image
+                src="/images/about-team.jpg"
+                alt="shreejee_nexus team"
+                fill
+                priority
+                onLoad={() => setImageLoaded(true)}
+                className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 55vw, 760px"
+              />
+
+              {/* subtle gradient */}
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-white/5" />
+
+              {/* loading shimmer */}
+              {!imageLoaded && (
+                <motion.div
+                  initial={{ x: "-120%" }}
+                  animate={{ x: "120%" }}
+                  transition={{
+                    duration: 1.2,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  className="absolute inset-y-0 z-20 w-[40%] bg-gradient-to-r from-transparent via-white/20 to-transparent blur-xl"
+                />
+              )}
+
+              {/* reveal light */}
+              {imageLoaded && (
+                <motion.div
+                  initial={{ x: "-120%", opacity: 0 }}
+                  animate={{ x: "120%", opacity: [0, 0.5, 0] }}
+                  transition={{ duration: 1.5, delay: 0.2, ease: "easeInOut" }}
+                  className="pointer-events-none absolute inset-y-0 z-10 w-[35%] skew-x-[-15deg] bg-gradient-to-r from-transparent via-white/30 to-transparent blur-md"
+                />
+              )}
+            </motion.div>
+
+            {/* MISSION CARD: overlaps the bottom of the image */}
+            <motion.div
+              initial={{ opacity: 0, y: 45, scale: 0.96 }}
               animate={
                 imageLoaded
-                  ? {
-                      opacity: 1,
-                      x: 0,
-                    }
-                  : {
-                      opacity: 0,
-                      x: -15,
-                    }
+                  ? { opacity: 1, y: 0, scale: 1 }
+                  : { opacity: 0, y: 45, scale: 0.96 }
               }
               transition={{
-                duration: 0.5,
-                delay: 0.9 + index * 0.12,
+                duration: 0.8,
+                delay: 0.55,
+                ease: [0.22, 1, 0.36, 1],
               }}
               className="
-                flex
-                items-start
-                gap-3
-                text-[13px]
-                leading-5
-                text-slate-700
-                md:text-sm
+                absolute bottom-0 right-[6.5%] z-20
+                w-[86%] md:w-[81%]
+                rounded-[26px] md:rounded-[34px]
+                border border-white/60
+                bg-white/70
+                p-6 md:p-9 lg:p-11
+                shadow-[0_25px_70px_rgba(30,50,100,0.14)]
+                backdrop-blur-2xl
               "
             >
-              <span
-                className="
-                  mt-[1px]
-                  shrink-0
-                  text-[14px]
-                  font-semibold
-                  text-amber-500
-                "
-              >
-                ↗
-              </span>
+              <h3 className="text-[24px] font-semibold leading-tight tracking-tight text-slate-950 md:text-[30px] lg:text-[34px]">
+                Our mission is simple
+              </h3>
 
-              <span>{item}</span>
+              <div className="mt-4 space-y-3 md:mt-5 md:space-y-4 lg:space-y-5">
+                {missionItems.map((item, index) => (
+                  <motion.div
+                    key={item}
+                    initial={{ opacity: 0, x: -15 }}
+                    animate={
+                      imageLoaded
+                        ? { opacity: 1, x: 0 }
+                        : { opacity: 0, x: -15 }
+                    }
+                    transition={{ duration: 0.5, delay: 0.9 + index * 0.12 }}
+                    className="flex items-start gap-4 text-[15px] leading-6 text-slate-800 md:text-[17px] lg:text-[20px] lg:leading-7"
+                  >
+                    <span className="mt-[2px] shrink-0 text-[14px] font-semibold text-amber-500">
+                      ↗
+                    </span>
+                    <span>{item}</span>
+                  </motion.div>
+                ))}
+              </div>
             </motion.div>
-          ))}
+          </div>
         </div>
-      </motion.div>
-
-      {/* =====================================================
-          FLOATING ORBIT DOT
-      ===================================================== */}
-      <motion.div
-        animate={{
-          y: [0, -8, 0],
-          x: [0, 5, 0],
-        }}
-        transition={{
-          duration: 4,
-          repeat: Infinity,
-          ease: "easeInOut",
-        }}
-        className="
-          absolute
-          -left-5
-          top-[48%]
-          z-30
-          hidden
-          h-12
-          w-12
-          items-center
-          justify-center
-          rounded-full
-          border
-          border-blue-500/40
-          bg-blue-500/5
-          backdrop-blur-md
-          lg:flex
-        "
-      >
-        <motion.div
-          animate={{
-            scale: [1, 1.5, 1],
-            opacity: [1, 0.4, 1],
-          }}
-          transition={{
-            duration: 2,
-            repeat: Infinity,
-          }}
-          className="
-            h-2.5
-            w-2.5
-            rounded-full
-            bg-amber-400
-            shadow-[0_0_15px_rgba(251,191,36,0.9)]
-          "
-        />
-      </motion.div>
-    </div>
+      </div>
+    </section>
   );
 }

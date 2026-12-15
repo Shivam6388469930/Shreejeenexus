@@ -55,10 +55,10 @@ const OFFICES = [
 ];
 
 const SOCIALS = [
-  { label: "LinkedIn", href: "https://linkedin.com", icon: "in" },
-  { label: "Instagram", href: "https://instagram.com", icon: "ig" },
-  { label: "Facebook", href: "https://facebook.com", icon: "fb" },
-  { label: "X", href: "https://x.com", icon: "x" },
+  { label: "LinkedIn", href: "https://www.instagram.com/shreejeenexus/", icon: "in" },
+  { label: "Instagram", href: "https://www.instagram.com/shreejeenexus/", icon: "ig" },
+  { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61597484705378", icon: "fb" },
+  { label: "X", href: "https://x.com/ShreeJeeNexus", icon: "x" },
 ] as const;
 
 const FOCUS =
