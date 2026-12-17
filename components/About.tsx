@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const missionItems = [
   "Understand markets and audiences.",
@@ -13,20 +13,27 @@ const missionItems = [
 ];
 
 const hidden = {
-  opacity: 0.1,
-  scale: 1.06,
-  filter: "blur(18px)",
-  clipPath: "inset(100% 0 0 0)",
+  opacity: 0.2,
+  scale: 1.03,
 };
 const shown = {
   opacity: 1,
   scale: 1,
-  filter: "blur(0px)",
-  clipPath: "inset(0% 0 0 0)",
 };
 
 export default function AboutSection() {
+  const imgRef = useRef<HTMLImageElement>(null);
   const [imageLoaded, setImageLoaded] = useState(false);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setImageLoaded(true);
+    }
+    // Safety fallback so cached/hydrated images never remain hidden
+    const timer = setTimeout(() => setImageLoaded(true), 400);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <section className="bg-[#eef1fb] py-16 md:py-24">
@@ -91,16 +98,18 @@ export default function AboutSection() {
             <motion.div
               initial={hidden}
               animate={imageLoaded ? shown : hidden}
-              transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-              className="group relative aspect-[4/3] w-full overflow-hidden rounded-[32px] md:rounded-[40px]"
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="group relative aspect-[4/3] w-full overflow-hidden rounded-[32px] bg-slate-200 md:rounded-[40px]"
             >
               <Image
+                ref={imgRef}
                 src="/images/about-team.jpg"
                 alt="shreejee_nexus team"
                 fill
                 priority
                 onLoad={() => setImageLoaded(true)}
-                className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+                onError={() => setImageLoaded(true)}
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 sizes="(max-width: 768px) 100vw, (max-width: 1280px) 55vw, 760px"
               />
 
@@ -113,11 +122,11 @@ export default function AboutSection() {
                   initial={{ x: "-120%" }}
                   animate={{ x: "120%" }}
                   transition={{
-                    duration: 1.2,
+                    duration: 1,
                     repeat: Infinity,
                     ease: "easeInOut",
                   }}
-                  className="absolute inset-y-0 z-20 w-[40%] bg-gradient-to-r from-transparent via-white/20 to-transparent blur-xl"
+                  className="pointer-events-none absolute inset-y-0 z-20 w-[40%] bg-gradient-to-r from-transparent via-white/20 to-transparent blur-xl"
                 />
               )}
 
@@ -125,8 +134,8 @@ export default function AboutSection() {
               {imageLoaded && (
                 <motion.div
                   initial={{ x: "-120%", opacity: 0 }}
-                  animate={{ x: "120%", opacity: [0, 0.5, 0] }}
-                  transition={{ duration: 1.5, delay: 0.2, ease: "easeInOut" }}
+                  animate={{ x: "120%", opacity: [0, 0.4, 0] }}
+                  transition={{ duration: 0.9, delay: 0.1, ease: "easeInOut" }}
                   className="pointer-events-none absolute inset-y-0 z-10 w-[35%] skew-x-[-15deg] bg-gradient-to-r from-transparent via-white/30 to-transparent blur-md"
                 />
               )}
@@ -134,15 +143,15 @@ export default function AboutSection() {
 
             {/* MISSION CARD: overlaps the bottom of the image */}
             <motion.div
-              initial={{ opacity: 0, y: 45, scale: 0.96 }}
+              initial={{ opacity: 0, y: 24, scale: 0.98 }}
               animate={
                 imageLoaded
                   ? { opacity: 1, y: 0, scale: 1 }
-                  : { opacity: 0, y: 45, scale: 0.96 }
+                  : { opacity: 0, y: 24, scale: 0.98 }
               }
               transition={{
-                duration: 0.8,
-                delay: 0.55,
+                duration: 0.5,
+                delay: 0.15,
                 ease: [0.22, 1, 0.36, 1],
               }}
               className="
@@ -170,7 +179,7 @@ export default function AboutSection() {
                         ? { opacity: 1, x: 0 }
                         : { opacity: 0, x: -15 }
                     }
-                    transition={{ duration: 0.5, delay: 0.9 + index * 0.12 }}
+                    transition={{ duration: 0.4, delay: 0.15 + index * 0.08 }}
                     className="flex items-start gap-4 text-[15px] leading-6 text-slate-800 md:text-[17px] lg:text-[20px] lg:leading-7"
                   >
                     <span className="mt-[2px] shrink-0 text-[14px] font-semibold text-amber-500">

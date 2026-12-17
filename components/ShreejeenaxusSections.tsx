@@ -332,54 +332,54 @@ function AnimatedImage({
   alt: string;
   className?: string;
 }) {
+  const imgRef = useRef<HTMLImageElement>(null);
   const [loaded, setLoaded] = useState(false);
 
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth > 0) {
+      setLoaded(true);
+      return;
+    }
+    setLoaded(false);
+    const fallback = setTimeout(() => setLoaded(true), 500);
+    return () => clearTimeout(fallback);
+  }, [src]);
+
   return (
-    <div className={`relative overflow-hidden ${className}`}>
-      {/* Loading shimmer */}
-      <motion.div
-        initial={{ opacity: 1 }}
-        animate={{
-          opacity: loaded ? 0 : 1,
-        }}
-        transition={{
-          duration: 0.5,
-        }}
-        className="absolute inset-0 z-20 bg-gradient-to-r from-slate-200 via-white to-slate-200"
-      >
-        <motion.div
-          animate={{
-            x: ["-100%", "100%"],
-          }}
-          transition={{
-            duration: 1.2,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-          className="absolute inset-y-0 w-1/2 bg-white/50 blur-xl"
-        />
-      </motion.div>
+    <div className={`relative overflow-hidden bg-slate-100 ${className}`}>
+      {/* Loading shimmer - non-blocking and removed once loaded */}
+      {!loaded && (
+        <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-r from-slate-200 via-slate-100 to-slate-200">
+          <motion.div
+            animate={{
+              x: ["-100%", "100%"],
+            }}
+            transition={{
+              duration: 1,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+            className="absolute inset-y-0 w-1/2 bg-white/60 blur-xl"
+          />
+        </div>
+      )}
 
       <motion.img
+        ref={imgRef}
         src={src}
         alt={alt}
+        loading="eager"
+        decoding="async"
         onLoad={() => setLoaded(true)}
-        initial={{
-          opacity: 0.08,
-          scale: 1.12,
-          filter: "blur(12px)",
+        onError={() => setLoaded(true)}
+        initial={false}
+        animate={{
+          opacity: loaded ? 1 : 0.4,
+          scale: loaded ? 1 : 1.03,
         }}
-        animate={
-          loaded
-            ? {
-                opacity: 1,
-                scale: 1,
-                filter: "blur(0px)",
-              }
-            : undefined
-        }
         transition={{
-          duration: 1.2,
+          duration: 0.4,
           ease: [0.16, 1, 0.3, 1],
         }}
         className="h-full w-full object-cover"
