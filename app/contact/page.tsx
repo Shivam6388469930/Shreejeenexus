@@ -68,13 +68,13 @@ const contactCards = [
   {
     icon: <PhoneIcon />,
     label: "Call Us",
-    value: "+91 00000 00000",
-    href: "tel:+910000000000",
+    value: "+91 8923240632",
+    href: "tel:+918923240632",
   },
   {
     icon: <MapPinIcon />,
     label: "Visit Us",
-    value: "Ahmedabad, Gujarat, India",
+    value: "New Delhi, Delhi",
     href: "#offices",
   },
 ];

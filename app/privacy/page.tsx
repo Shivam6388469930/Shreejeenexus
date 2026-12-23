@@ -105,7 +105,7 @@ export default function PrivacyPage() {
                   <div className="mt-4 rounded-2xl bg-mist p-6 text-sm">
                     <p className="font-bold text-peacock">Shreejee Nexus Privacy Office</p>
                     <p className="mt-1">Email: info@shreejeenexus.com</p>
-                    <p>Offices: Ahmedabad (India) | Dubai (UAE)</p>
+                    <p>Offices: New Delhi, Delhi (India)</p>
                   </div>
                 </div>
               </div>

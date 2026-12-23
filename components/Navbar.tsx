@@ -10,13 +10,13 @@ type Menu =
   | { kind: "link"; label: string; href: string }
   | { kind: "groups"; label: string; groups: { title: string; links: NavLink[] }[] }
   | {
-      kind: "feature";
-      label: string;
-      title: string;
-      text: string;
-      size: "sm" | "md" | "lg";
-      columns: NavLink[][];
-    };
+    kind: "feature";
+    label: string;
+    title: string;
+    text: string;
+    size: "sm" | "md" | "lg";
+    columns: NavLink[][];
+  };
 
 /* ---------- Navigation Menu Content ---------- */
 const MENUS: Menu[] = [
@@ -47,8 +47,8 @@ const MENUS: Menu[] = [
         title: "Direct Connect",
         links: [
           { label: "info@shreejeenexus.com", href: "mailto:info@shreejeenexus.com" },
-          { label: "services@shreejeenexus.com", href: "mailto:services@shreejeenexus.com" },
-          { label: "careers@shreejeenexus.com", href: "mailto:careers@shreejeenexus.com" },
+          { label: "services@shreejeenexus.com", href: "mailto:info@shreejeenexus.com" },
+          { label: "careers@shreejeenexus.com", href: "mailto:info@shreejeenexus.com" },
         ],
       },
     ],
@@ -140,9 +140,8 @@ const FOCUS =
 function Chevron({ open }: { open: boolean }) {
   return (
     <svg
-      className={`h-3.5 w-3.5 transition-transform duration-300 ease-out ${
-        open ? "rotate-180 text-marigold" : "text-peacock/60"
-      }`}
+      className={`h-3.5 w-3.5 transition-transform duration-300 ease-out ${open ? "rotate-180 text-marigold" : "text-peacock/60"
+        }`}
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
@@ -257,15 +256,13 @@ export default function Navbar() {
         <Link
           href={l.href}
           onClick={closeAll}
-          className={`group flex items-center justify-between rounded-xl px-3 py-2 text-[14px] font-medium transition-all duration-200 hover:bg-marigold/20 hover:pl-4 ${
-            isActive ? "bg-marigold/20 font-bold text-peacock" : "text-peacock/85 hover:text-peacock"
-          } ${FOCUS}`}
+          className={`group flex items-center justify-between rounded-xl px-3 py-2 text-[14px] font-medium transition-all duration-200 hover:bg-marigold/20 hover:pl-4 ${isActive ? "bg-marigold/20 font-bold text-peacock" : "text-peacock/85 hover:text-peacock"
+            } ${FOCUS}`}
         >
           <span className="flex items-center gap-2">
             <span
-              className={`h-1.5 w-1.5 rounded-full transition-all duration-200 ${
-                isActive ? "bg-marigold scale-125" : "bg-transparent group-hover:bg-marigold"
-              }`}
+              className={`h-1.5 w-1.5 rounded-full transition-all duration-200 ${isActive ? "bg-marigold scale-125" : "bg-transparent group-hover:bg-marigold"
+                }`}
             />
             <span>{l.label}</span>
           </span>
@@ -286,11 +283,10 @@ export default function Navbar() {
     <>
       <header
         ref={navRef}
-        className={`sticky top-0 z-50 font-body leading-normal text-peacock transition-all duration-300 ${
-          scrolled
+        className={`sticky top-0 z-50 font-body leading-normal text-peacock transition-all duration-300 ${scrolled
             ? "border-b border-peacock/10 bg-mist/90 backdrop-blur-md shadow-sm"
             : "border-b border-peacock/10 bg-mist/95 backdrop-blur-sm"
-        }`}
+          }`}
       >
         <div className="relative mx-auto flex max-w-[1240px] items-center justify-between gap-4 px-6 py-3">
           <Logo />
@@ -305,9 +301,8 @@ export default function Navbar() {
                     <Link
                       href={m.href}
                       onClick={closeAll}
-                      className={`${topItem} ${
-                        isActive ? "bg-peacock/10 font-bold text-peacock" : ""
-                      } ${FOCUS}`}
+                      className={`${topItem} ${isActive ? "bg-peacock/10 font-bold text-peacock" : ""
+                        } ${FOCUS}`}
                     >
                       {m.label}
                     </Link>
@@ -342,9 +337,8 @@ export default function Navbar() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : i)}
-                    className={`${topItem} ${
-                      isOpen ? "bg-marigold/20 text-peacock" : ""
-                    } ${FOCUS}`}
+                    className={`${topItem} ${isOpen ? "bg-marigold/20 text-peacock" : ""
+                      } ${FOCUS}`}
                   >
                     <span>{m.label}</span>
                     <Chevron open={isOpen} />
@@ -448,9 +442,8 @@ export default function Navbar() {
 
       {/* Mobile Menu Dropdown / Drawer */}
       <div
-        className={`fixed inset-x-0 top-[61px] z-50 max-h-[calc(100vh-61px)] overflow-y-auto border-b border-peacock/10 bg-mist p-6 shadow-2xl transition-all duration-300 lg:hidden ${
-          mobileOpen ? "translate-y-0 opacity-100" : "-translate-y-4 pointer-events-none opacity-0"
-        }`}
+        className={`fixed inset-x-0 top-[61px] z-50 max-h-[calc(100vh-61px)] overflow-y-auto border-b border-peacock/10 bg-mist p-6 shadow-2xl transition-all duration-300 lg:hidden ${mobileOpen ? "translate-y-0 opacity-100" : "-translate-y-4 pointer-events-none opacity-0"
+          }`}
       >
         <ul className="flex flex-col gap-2">
           {MENUS.map((m, i) => {
@@ -461,9 +454,8 @@ export default function Navbar() {
                   <Link
                     href={m.href}
                     onClick={closeAll}
-                    className={`block rounded-xl px-4 py-3 text-base font-semibold ${
-                      isActive ? "bg-peacock/10 font-bold" : "hover:bg-peacock/5"
-                    }`}
+                    className={`block rounded-xl px-4 py-3 text-base font-semibold ${isActive ? "bg-peacock/10 font-bold" : "hover:bg-peacock/5"
+                      }`}
                   >
                     {m.label}
                   </Link>

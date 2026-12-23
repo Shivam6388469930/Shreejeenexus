@@ -107,7 +107,7 @@ export default function TermsPage() {
                   <div className="mt-4 rounded-2xl bg-mist p-6 text-sm">
                     <p className="font-bold text-peacock">Shreejee Nexus Legal Affairs</p>
                     <p className="mt-1">Email: info@shreejeenexus.com</p>
-                    <p>Ahmedabad, Gujarat, India</p>
+                    <p>New Delhi, Delhi (India)</p>
                   </div>
                 </div>
               </div>
