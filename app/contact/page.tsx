@@ -13,9 +13,17 @@ export const metadata: Metadata = {
 };
 
 /* ── Icon helpers ── */
-function MailIcon() {
+function MailIcon({ className = "h-7 w-7" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <rect x="2" y="4" width="20" height="16" rx="2" />
       <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
     </svg>
@@ -76,19 +84,15 @@ const offices = [
   {
     country: "India",
     flag: "🇮🇳",
-    city: "Ahmedabad, Gujarat",
-    address: "123 Business Park, SG Highway, Ahmedabad, Gujarat 380015, India",
-    phone: "+91 00000 00000",
-    email: "india@shreejeenexus.com",
+    city: "New Delhi, Delhi",
+    address: "B-39 Mehta Enclave, Vikas Nagar, Uttam Nagar, New Delhi 110059",
+    phone: "+91 8923240632",
+    emails: [
+      "shreejeenexusenterprises@gmail.com",
+      "info@shreejeenexus.com",
+    ],
   },
-  {
-    country: "UAE",
-    flag: "🇦🇪",
-    city: "Dubai",
-    address: "Office 456, Business Bay Tower, Dubai, United Arab Emirates",
-    phone: "+971 00 000 0000",
-    email: "uae@shreejeenexus.com",
-  },
+
 ];
 
 /* ── Page ── */
@@ -193,9 +197,20 @@ export default function ContactPage() {
                         <PhoneIcon />
                         <span>{office.phone}</span>
                       </div>
-                      <div className="flex items-center gap-3">
-                        <MailIcon />
-                        <span>{office.email}</span>
+                      <div className="flex items-start gap-3">
+                        <MailIcon className="h-7 w-7 shrink-0 mt-1" />
+
+                        <div className="flex flex-col gap-2 min-w-0">
+                          {office.emails.map((email) => (
+                            <a
+                              key={email}
+                              href={`mailto:${email}`}
+                              className="break-all hover:text-marigold hover:underline transition"
+                            >
+                              {email}
+                            </a>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>

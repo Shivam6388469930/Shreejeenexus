@@ -35,24 +35,40 @@ const INDUSTRIES = [
   { label: "Technology & SaaS", href: "/industries/technology-saas" },
 ];
 
+
 const OFFICES = [
   {
     id: "india",
+    country: "India",
     label: "India",
+    flag: "🇮🇳",
+    city: "New Delhi, Delhi",
+    address:
+      "B-39 Mehta Enclave, Vikas Nagar, Uttam Nagar, New Delhi 110059",
+    phone: "+91 8923240632",
+    emails: [
+      "shreejeenexusenterprises@gmail.com",
+      "info@shreejeenexus.com",
+    ],
     tz: "Asia/Kolkata",
-    phone: "+91 00000 00000",
-    address: "SG Highway, Ahmedabad, Gujarat 380015",
-    email: "info@shreejeenexus.com",
-  },
-  {
-    id: "uae",
-    label: "UAE",
-    tz: "Asia/Dubai",
-    phone: "+971 00 000 0000",
-    address: "Business Bay, Dubai, United Arab Emirates",
-    email: "info@shreejeenexus.com",
   },
 ];
+
+
+// const OFFICES = [
+//   {
+//     country: "India",
+//     flag: "🇮🇳",
+//     city: "New Delhi, Delhi",
+//     address: "B-39 Mehta Enclave, Vikas Nagar, Uttam Nagar, New Delhi 110059",
+//     phone: "+91 8923240632",
+//     emails: [
+//       "shreejeenexusenterprises@gmail.com",
+//       "info@shreejeenexus.com"
+//     ],
+//   },
+
+// ];
 
 const SOCIALS = [
   { label: "LinkedIn", href: "https://www.instagram.com/shreejeenexus/", icon: "in" },
@@ -92,9 +108,8 @@ function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; 
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${
-        inView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-      } ${className}`}
+      className={`transition-all duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${inView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+        } ${className}`}
     >
       {children}
     </div>
@@ -276,9 +291,8 @@ function Newsletter() {
         <button
           type="submit"
           aria-label="Subscribe"
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
-            done ? "rotate-[360deg] bg-marigold text-peacock" : "bg-peacock text-mist hover:bg-[#08404a]"
-          } ${FOCUS}`}
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${done ? "rotate-[360deg] bg-marigold text-peacock" : "bg-peacock text-mist hover:bg-[#08404a]"
+            } ${FOCUS}`}
         >
           {done ? (
             <svg viewBox="0 0 24 24" className="h-5 w-5" {...ico} strokeWidth={2.6} aria-hidden="true">
@@ -342,9 +356,8 @@ function Offices() {
             role="tab"
             aria-selected={i === active}
             onClick={() => setActive(i)}
-            className={`relative z-10 rounded-full py-1.5 text-xs font-bold transition-colors duration-300 ${
-              i === active ? "text-mist" : "text-peacock"
-            } ${FOCUS}`}
+            className={`relative z-10 rounded-full py-1.5 text-xs font-bold transition-colors duration-300 ${i === active ? "text-mist" : "text-peacock"
+              } ${FOCUS}`}
           >
             {x.label}
           </button>
@@ -367,10 +380,27 @@ function Offices() {
           <span className={iconBox}><Pin /></span>
           <span className="pt-0.5 text-peacock/80">{o.address}</span>
         </p>
-        <a href={`mailto:${o.email}`} className={`${row} ${FOCUS}`}>
+        <div className={row}>
+          <span className={iconBox}>
+            <Mail />
+          </span>
+
+          <div className="flex min-w-0 flex-col gap-2 pt-1">
+            {o.emails.map((email) => (
+              <a
+                key={email}
+                href={`mailto:${email}`}
+                className={`break-all text-peacock/80 transition hover:text-marigold hover:underline ${FOCUS}`}
+              >
+                {email}
+              </a>
+            ))}
+          </div>
+        </div>
+        {/* <a href={`mailto:${o.email}`} className={`${row} ${FOCUS}`}>
           <span className={iconBox}><Mail /></span>
           <span className="pt-1">{o.email}</span>
-        </a>
+        </a> */}
       </div>
     </div>
   );
@@ -402,9 +432,8 @@ function Wordmark() {
   return (
     <div ref={ref} className="select-none " aria-hidden="true">
       <p
-        className={`wordmark whitespace-nowrap pb-3 pt-6 font-display text-[clamp(40px,13vw,188px)] font-extrabold leading-none tracking-tighter ${
-          inView ? "in" : ""
-        }`}
+        className={`wordmark whitespace-nowrap pb-3 pt-6 font-display text-[clamp(40px,13vw,188px)] font-extrabold leading-none tracking-tighter ${inView ? "in" : ""
+          }`}
       >
         shreejeenexus
       </p>
@@ -432,9 +461,8 @@ function BackToTop() {
       type="button"
       aria-label="Back to top"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className={`group fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-mist shadow-[0_10px_30px_-10px_rgba(11,79,92,0.5)] transition-all duration-300 hover:-translate-y-1 ${
-        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
-      } ${FOCUS}`}
+      className={`group fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-mist shadow-[0_10px_30px_-10px_rgba(11,79,92,0.5)] transition-all duration-300 hover:-translate-y-1 ${visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
+        } ${FOCUS}`}
     >
       <svg viewBox="0 0 48 48" className="absolute inset-0 -rotate-90" aria-hidden="true">
         <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(11,79,92,0.12)" strokeWidth="3" />
